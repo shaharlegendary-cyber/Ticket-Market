@@ -23,7 +23,7 @@ public class UserRepositoryImpl implements UserCustomRepository{
         TypedQuery<User> qur = entityManager.createQuery("FROM User WHERE user_name =:username" , User.class);
         qur.setParameter("username" , username);
         List<User> lis = qur.getResultList();
-        if (lis.size() > 1) return null;
+        if (lis.size() != 1) return null; //no user found or more than one user found
         else return lis.get(0);
     }
 

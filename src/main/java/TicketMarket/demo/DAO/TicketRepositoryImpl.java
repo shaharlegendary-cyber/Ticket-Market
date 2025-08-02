@@ -61,7 +61,7 @@ public List<Ticket> findTicketsBySellerIdAndEventId(int seller_id, int event_id)
         );
         query.setParameter("serialKey", serialKey);
         Long count = query.getSingleResult();
-        return count == 0; // Returns true if the serial_key exists, false otherwise
+        return count > 0; // Returns true if the serial_key exists, false otherwise
     }
 
     
